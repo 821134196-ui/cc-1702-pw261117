@@ -1,0 +1,19 @@
+collector: /workspace/recovery/../.task-inputs/diagnostic-04.elf
+mode: no-arg (expect short final batch)
+== samples (batch / entry order / value, read from state block) ==
+sample idx=0 batch=0 order=0 value=151
+sample idx=1 batch=0 order=1 value=579
+sample idx=2 batch=0 order=2 value=388
+sample idx=3 batch=1 order=0 value=448
+sample idx=4 batch=1 order=1 value=542
+== batch closes (workspace wiped before exit) ==
+close batch=0 size=3 wiped=verified
+close batch=1 size=2 wiped=verified
+== batch summary ==
+batch 0: size=3 values=151,579,388 [full]
+batch 1: size=2 values=448,542 [short]  <- short final batch
+generated pool (9): 151 579 388 448 542 692 337 926 821
+dispatched: 5 of 9; pool cross-check: OK
+at-exit workspace: wiped (all-zero, verified)
+batches: 2 (1 full, 1 short); samples: 5; closes: 2
+checks: OK
